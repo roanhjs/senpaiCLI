@@ -25,13 +25,14 @@
   ],
   "author": "roanhjs",
   "license": "ISC",
-  "packageManager": "pnpm@10.17.0",
+  "packageManager": "pnpm@11.21.0",
   "dependencies": {
-    "chalk": "^5.6.2",
-    "inquirer": "^12.9.6",
-    "ora": "^9.0.0",
-    "pdfkit": "^0.17.2",
-    "playwright": "^1.56.0",
-    "sharp": "^0.34.4"
+    "@inquirer/prompts": "^8.5.2",
+    "chalk": "^6.0.0",
+    "inquirer": "^14.0.2",
+    "ora": "^9.4.1",
+    "pdfkit": "^0.19.1",
+    "playwright": "^1.62.1",
+    "sharp": "^0.35.3"
   }
 }

@@ -1,36 +1,34 @@
 import chalk from "chalk";
+import { input, select } from "@inquirer/prompts";
 import { loadModules } from "./modules/loadModules.js";
-import inquirer from "inquirer";
 
 export async function runCLI() {
-  const questions = [
-    {
-      type: "list",
-      name: "modulo",
-      message: "nombre del modulo:",
-      choices: ["mangasin"],
-    },
-    {
-      type: "input",
-      name: "url",
-      message: "url del capitulo:",
-    },
-  ];
+  const modulo = await select({
+    message: "Nombre del módulo:",
+    choices: [
+      {
+        name: "mangasin",
+        value: "mangasin",
+      },
+    ],
+  });
 
-  const res = await inquirer.prompt(questions);
+  const url = await input({
+    message: "URL del capítulo:",
+  });
 
-  if (!res?.modulo || !res?.url) {
+  if (!modulo || !url) {
     console.error(`${chalk.red("✗")} Uso: senpaidl <modulo> <url>`);
     process.exit(1);
   }
 
   const modulos = await loadModules();
 
-  if (modulos.has(res?.modulo)) {
-    const module = modulos.get(res.modulo);
-    await module.execute({ url: res.url });
+  if (modulos.has(modulo)) {
+    const module = modulos.get(modulo);
+    await module.execute({ url });
   } else {
-    console.error(`${chalk.red("✗")} Módulo "${res.modulo}" no encontrado.`);
+    console.error(`${chalk.red("✗")} Módulo "${modulo}" no encontrado.`);
     process.exit(1);
   }
 }
